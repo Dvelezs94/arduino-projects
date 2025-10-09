@@ -15,11 +15,17 @@ read -p "Run serial debug after upload (y/n. Default N): " monitor
 
 project_name=$(ls -d */ | sed -n "${project_number}p" | sed 's/\///')
 
-echo "Uploading $project_name"
+board_fqbn="esp32:esp32:esp32"
+# board_fqbn="arduino:avr:uno"
 
-arduino-cli compile --fqbn arduino:avr:uno $project_name
-arduino-cli upload -p /dev/ttyACM0 --fqbn arduino:avr:uno $project_name
+usb_port=$(arduino-cli board list | sed -n "2p" | cut -d' ' -f1)
+
+echo "Compiling $project_name"
+arduino-cli compile --fqbn $board_fqbn $project_name
+
+echo "Uploading $project_name"
+arduino-cli upload -p $usb_port --fqbn $board_fqbn $project_name
 
 if [[ $monitor == "Y" ]] || [[ $monitor == "y" ]]; then
-  arduino-cli monitor -p /dev/ttyACM0 --fqbn arduino:avr:uno $project_name
+  arduino-cli monitor -p $usb_port --fqbn $board_fqbn $project_name
 fi

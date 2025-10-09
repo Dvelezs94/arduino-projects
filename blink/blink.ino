@@ -1,11 +1,13 @@
 // this code makes the integrated arduino LED blink
+int led_pin = 2;
+
 void setup() {
-  pinMode(12, OUTPUT);
+  pinMode(led_pin, OUTPUT);
 }
 
 void loop() {
-  digitalWrite(12, HIGH);
+  digitalWrite(led_pin, HIGH);
   delay(900); // in ms
-  digitalWrite(12, LOW);
+  digitalWrite(led_pin, LOW);
   delay(100);
 }

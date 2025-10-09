@@ -15,4 +15,7 @@ project_name=$(ls -d */ | sed -n "${project_number}p" | sed 's/\///')
 
 echo "Compiling $project_name"
 
-arduino-cli compile --fqbn arduino:avr:uno $project_name
+board_fqbn="esp32:esp32:esp32"
+# board_fqbn="arduino:avr:uno"
+
+arduino-cli compile --fqbn $board_fqbn $project_name
