@@ -36,3 +36,12 @@ Each folder is a project, where core .ino file and dependencies go into these fo
 
 1. change file `setup.sh` to your board name
 
+## Importing libraries
+
+By default when building, all libraries will be loaded from ~/Arduino/libraries, so make sure you have all necessary libraries there by cloning the repositories, for example:
+
+```shell
+mkdir -p ~/Arduino/libraries
+cd ~/Arduino/libraries
+git clone https://github.com/amcewen/HttpClient
+```
